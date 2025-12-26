@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMinds Academy | Interactive Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5; /* Indigo */
+            --accent: #fb7185;  /* Coral Pink */
+            --dark: #1e293b;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            background-color: #f8fafc; 
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Creative Background Blobs */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #818cf8 0%, #fb7185 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        /* Navigation */
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 1.5rem 10%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); letter-spacing: -1px; }
+
+        /* Hero Section */
+        .hero { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 80px 10%;
+            min-height: 60vh;
+        }
+
+        .hero-content { max-width: 600px; }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero-content span { color: var(--primary); }
+        
+        .btn { 
+            padding: 15px 35px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(79, 70, 229, 0.4); }
+
+        /* Subjects Section - Creative Grid */
+        .section-title { text-align: center; margin-bottom: 50px; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+            padding: 0 10%;
+        }
+
+        .subject-card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 24px; 
+            transition: 0.4s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-card:hover { 
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: 0.4s;
+        }
+        .subject-card:hover::before { transform: scaleX(1); }
+
+        .icon { font-size: 2rem; margin-bottom: 15px; display: block; }
+
+        /* Contact Section */
+        .contact-section { 
+            margin: 100px 10%; 
+            background: var(--dark); 
+            color: white; 
+            padding: 60px; 
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 12px; 
+            border: none; 
+            background: rgba(255,255,255,0.1); 
+            color: white; 
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .contact-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="blob" style="top: -100px; right: -100px;"></div>
+<div class="blob" style="bottom: -100px; left: -100px; background: #818cf8;"></div>
+
+<nav>
+    <div class="logo">FutureMinds.</div>
+    <div class="nav-links">
+        <a href="#subjects" style="text-decoration:none; color: var(--dark); font-weight: 500;">Courses</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Learning that feels like <span>Discovery.</span></h1>
+        <p>Premium tuition for students who want to lead. We combine academic rigor with creative thinking.</p>
+        <br>
+        <a href="#contact" class="btn btn-primary">Join the Academy</a>
+    </div>
+    <div class="hero-image">
+        <svg width="300" height="300" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#4F46E5" d="M44.7,-76.4C58.1,-69.2,69.2,-57.4,77.4,-43.8C85.5,-30.2,90.8,-15.1,89.2,-0.9C87.7,13.3,79.2,26.5,70.1,38.2C61,49.8,51.3,59.9,39.7,68.1C28.1,76.3,14,82.5,-0.6,83.6C-15.3,84.7,-30.5,80.7,-43.6,73.1C-56.6,65.5,-67.4,54.3,-75.4,41.2C-83.3,28.1,-88.4,14.1,-87.3,0.6C-86.2,-12.8,-79,-25.6,-70.2,-37.1C-61.4,-48.6,-51,-58.8,-39,-66.8C-27,-74.8,-13.5,-80.6,0.9,-82.2C15.3,-83.8,31.2,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+        </svg>
+    </div>
+</section>
+
+<section id="subjects" style="padding: 80px 0;">
+    <div class="section-title">
+        <h2>Expertise in Every Field</h2>
+        <p>Tailored programs for distinct goals.</p>
+    </div>
+    <div class="grid">
+        <div class="subject-card">
+            <span class="icon">📐</span>
+            <h3>Advanced Math</h3>
+            <p>From foundations to competitive levels. We make the complex simple.</p>
+        </div>
+        <div class="subject-card">
+            <span class="icon">🧪</span>
+            <h3>Applied Science</h3>
+            <p>Physics and Chemistry taught through visualization and logic.</p>
+        </div>
+        <div class="subject-card">
+            <span class="icon">✍️</span>
+            <h3>English & Arts</h3>
+            <p>Creative writing and literature analysis to boost communication skills.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <div>
+        <h2 style="font-size: 2.5rem;">Ready to start?</h2>
+        <p style="opacity: 0.8;">Leave your details and we will call you back within 24 hours to schedule a diagnostic test.</p>
+    </div>
+    <form>
+        <input type="text" placeholder="Parent/Student Name">
+        <input type="email" placeholder="Email Address">
+        <textarea rows="4" placeholder="How can we help?"></textarea>
+        <button type="submit" class="btn btn-primary" style="border:none; width:100%; cursor:pointer;">Send Application</button>
+    </form>
+</section>
+
+<footer style="text-align:center; padding: 40px; opacity: 0.6;">
+    &copy; 2025 FutureMinds Academy. 
+</footer>
+
+</body>
+</html>
